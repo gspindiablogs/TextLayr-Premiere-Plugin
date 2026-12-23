@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextLayr — Minglish &amp; Marathi Voice Typing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: #1e293b;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            border: 1px solid #334155;
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+        }
+        h2 { color: #f8fafc; margin: 0 0 8px; }
+        p { color: #94a3b8; font-size: 14px; margin: 0 0 18px; }
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        select, button {
+            padding: 11px 16px;
+            font-size: 14px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        select { background: #0f172a; color: #f8fafc; }
+        button { border: none; font-weight: 600; transition: 0.2s; }
+        #startBtn { background-color: #2563eb; color: #fff; }
+        #startBtn:hover { background-color: #1d4ed8; }
+        #stopBtn { background-color: #ef4444; color: #fff; display: none; }
+        #copyBtn { background-color: #10b981; color: #fff; }
+        #clearBtn { background-color: #475569; color: #fff; }
+        textarea {
+            width: 100%;
+            height: 210px;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 18px;
+            line-height: 1.6;
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        .status {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #60a5fa;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Minglish / Marathi Voice Typing</h2>
+    <p>Khali language select kara ani mic button dabun bolayla suruvat kara. Copy karun TextLayr Studio madhe paste kara.</p>
+
+    <div class="controls">
+        <select id="langSelect">
+            <option value="mr-IN">Marathi + English Mix (Devanagari)</option>
+            <option value="en-IN">Minglish (English Script - Hinglish/Minglish)</option>
+        </select>
+        <button id="startBtn">🎙️ Start Bolne</button>
+        <button id="stopBtn">⏹️ Stop</button>
+        <button id="copyBtn">📋 Copy Text</button>
+        <button id="clearBtn">🗑 Clear</button>
+    </div>
+
+    <textarea id="output" placeholder="Tumcha aawaz ithe type hoil..."></textarea>
+    <div id="status" class="status">Ready to listen</div>
+</div>
+
+<script>
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const output = document.getElementById('output');
+    const statusText = document.getElementById('status');
+    const langSelect = document.getElementById('langSelect');
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('lang') === 'en-IN' || params.get('lang') === 'mr-IN') {
+        langSelect.value = params.get('lang');
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        statusText.innerText = "Tumcha browser Speech-to-Text support karat nahi. Please Google Chrome vapra.";
+        startBtn.disabled = true;
+    } else {
+        const recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        let finalTranscript = '';
+
+        startBtn.onclick = () => {
+            recognition.lang = langSelect.value;
+            finalTranscript = output.value ? output.value.trim() + ' ' : '';
+            recognition.start();
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-block';
+            statusText.innerText = "🔴 Aikat ahe... Bola!";
+        };
+
+        stopBtn.onclick = () => {
+            recognition.stop();
+            startBtn.style.display = 'inline-block';
+            stopBtn.style.display = 'none';
+            statusText.innerText = "Thamblele ahe.";
+        };
+
+        recognition.onresult = (event) => {
+            let interimTranscript = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                let transcript = event.results[i][0].transcript;
+                if (event.results[i].isFinal) {
+                    finalTranscript += transcript + ' ';
+                } else {
+                    interimTranscript += transcript;
+                }
+            }
+            output.value = finalTranscript + interimTranscript;
+        };
+
+        recognition.onerror = (event) => {
+            statusText.innerText = "Error: " + event.error;
+            startBtn.style.display = 'inline-block';
+            stopBtn.style.display = 'none';
+        };
+
+        copyBtn.onclick = () => {
+            if (navigator.clipboard && output.value) {
+                navigator.clipboard.writeText(output.value).catch(() => {
+                    output.select();
+                    document.execCommand('copy');
+                });
+            } else {
+                output.select();
+                document.execCommand('copy');
+            }
+            statusText.innerText = "✅ Text copy zala ahe!";
+        };
+
+        clearBtn.onclick = () => {
+            output.value = '';
+            finalTranscript = '';
+            statusText.innerText = "Ready to listen";
+        };
+    }
+</script>
+</body>
+</html>

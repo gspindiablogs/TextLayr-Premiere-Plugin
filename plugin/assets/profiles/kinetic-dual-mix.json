@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "kinetic:dual-mix",
+  "name": "Condensed × Script",
+  "description": "Mixes condensed Bebas Neue with warm gold-orange Kaushan Script & stagger-bounce.",
+  "style": {
+    "font": {
+      "family": "Bebas Neue",
+      "mix_family": "Kaushan Script",
+      "mix_italic": false,
+      "size_pct": 5.3,
+      "active_bold": true,
+      "dim_bold": true,
+      "uppercase": false,
+      "letter_spacing": 0.5
+    },
+    "text": {
+      "highlight": { "r": 255, "g": 214, "b": 10, "a": 255 },
+      "gradient": "linear-gradient(180deg, #FFF01F 0%, #FFA800 50%, #FF5E00 100%)",
+      "dim": { "r": 244, "g": 244, "b": 246, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": false },
+      "shadow": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 220 } },
+      "glow": { "enabled": true, "color": { "r": 255, "g": 168, "b": 0, "a": 120 }, "radius": 0.12 }
+    },
+    "box": { "color": { "r": 26, "g": 22, "b": 38, "a": 255 }, "opacity": 0.5, "rounded": true, "radius_frac": 0.18, "padding_x": 0.45, "padding_y": 0.2 },
+    "layout": { "position_pct": 70.0, "max_lines": 2 },
+    "highlight": { "scale": 1.14, "pill": { "enabled": false }, "underline": { "enabled": false } },
+    "motion": { "popup": "stagger-bounce", "exit": "pop", "duration_ms": 220 }
+  },
+  "grouping": { "words_per_popup": 3 }
+}

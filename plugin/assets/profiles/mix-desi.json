@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "style:mix-desi",
+  "name": "Desi Saffron Mix",
+  "description": "Minglish & Marathi ready: bold mixed typography with saffron-gold gradient.",
+  "style": {
+    "font": {
+      "family": "Noto Sans Devanagari",
+      "mix_family": "Libre Baskerville",
+      "mix_italic": true,
+      "size_pct": 4.6,
+      "active_bold": true,
+      "dim_bold": true,
+      "uppercase": false,
+      "letter_spacing": 0.0
+    },
+    "text": {
+      "highlight": { "r": 255, "g": 153, "b": 51, "a": 255 },
+      "gradient": "linear-gradient(90deg, #ff9933 0%, #ffe066 100%)",
+      "dim": { "r": 255, "g": 255, "b": 255, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 255 }, "width": 0.08 },
+      "shadow": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 200 } },
+      "glow": { "enabled": false }
+    },
+    "box": { "color": { "r": 20, "g": 14, "b": 10, "a": 255 }, "opacity": 0.65, "rounded": true, "radius_frac": 0.2, "padding_x": 0.5, "padding_y": 0.22 },
+    "layout": { "position_pct": 74.0, "max_lines": 2 },
+    "highlight": { "scale": 1.08, "pill": { "enabled": false }, "underline": { "enabled": false } },
+    "motion": { "popup": "pop", "exit": "pop", "duration_ms": 170 }
+  },
+  "grouping": { "words_per_popup": 3 }
+}

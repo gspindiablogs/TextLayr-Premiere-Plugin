@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "kinetic:hook-stack",
+  "name": "Kinetic Hook Stack",
+  "description": "Pinterest 5-layer hook: condensed neon magenta-indigo + tilted cutout tape + brush script.",
+  "style": {
+    "font": {
+      "family": "Bebas Neue",
+      "mix_family": "Kaushan Script",
+      "mix_italic": false,
+      "size_pct": 5.8,
+      "active_bold": true,
+      "dim_bold": true,
+      "uppercase": false,
+      "letter_spacing": 0.6
+    },
+    "text": {
+      "highlight": { "r": 255, "g": 61, "b": 240, "a": 255 },
+      "gradient": "linear-gradient(180deg, #FF3DF0 0%, #B735FF 50%, #4E3BFF 100%)",
+      "dim": { "r": 244, "g": 244, "b": 246, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": false },
+      "shadow": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 210 } },
+      "glow": { "enabled": true, "color": { "r": 217, "g": 56, "b": 255, "a": 140 }, "radius": 0.14 }
+    },
+    "box": { "color": { "r": 26, "g": 22, "b": 38, "a": 255 }, "opacity": 0.72, "rounded": false, "padding_x": 0.5, "padding_y": 0.25 },
+    "layout": { "position_pct": 68.0, "max_lines": 2 },
+    "highlight": { "scale": 1.15, "pill": { "enabled": false }, "underline": { "enabled": false } },
+    "motion": { "popup": "slam", "exit": "pop", "duration_ms": 220 }
+  },
+  "grouping": { "words_per_popup": 3 }
+}

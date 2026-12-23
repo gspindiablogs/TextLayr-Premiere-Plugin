@@ -1,0 +1,62 @@
+@font-face {
+  font-family: "Akira Expanded Super Bold";
+  src: url("../../assets/fonts/txtfx/Akira%20Expanded%20Super%20Bold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anton";
+  src: url("../../assets/fonts/txtfx/anton.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arial Bold";
+  src: url("../../assets/fonts/txtfx/Arial%20Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gill Sans Ultra Bold";
+  src: url("../../assets/fonts/txtfx/Gill%20Sans%20Ultra%20Bold.otf") format("opentype");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Impact";
+  src: url("../../assets/fonts/txtfx/impact.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter-Bold";
+  src: url("../../assets/fonts/txtfx/Inter-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter-ExtraBoldItalic";
+  src: url("../../assets/fonts/txtfx/Inter-ExtraBoldItalic.ttf") format("truetype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lato-BlackItalic";
+  src: url("../../assets/fonts/txtfx/Lato-BlackItalic.ttf") format("truetype");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display Black";
+  src: url("../../assets/fonts/txtfx/playfair-display.black.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sloop-ScriptThree";
+  src: url("../../assets/fonts/txtfx/Sloop-ScriptThree.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}

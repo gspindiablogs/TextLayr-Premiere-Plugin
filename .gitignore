@@ -1,0 +1,18 @@
+# Build & packaging artifacts
+*.zxp
+tools/*.p12
+tools/*.exe
+
+# Python / Node caches
+__pycache__/
+*.pyc
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Cloned reference repositories
+AnimateText/
+DIGIRGCLIPPINGFREE/
+wordcaps/

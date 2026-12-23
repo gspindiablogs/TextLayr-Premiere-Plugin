@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextLayr Studio — Premiere Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kaushan+Script&family=Montserrat:ital,wght@0,700;0,800;1,800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Oswald:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/marathi-fonts.css" />
+  <link rel="stylesheet" href="css/dfonts.css" />
+  <link rel="stylesheet" href="css/txtfx.css?v=typemax1" />
+  <link rel="stylesheet" href="css/typemax.css?v=typemax1" />
+  <link rel="stylesheet" href="css/styles.css?v=typemax1" />
+</head>
+<body>
+  <div class="studio-window">
+    <!-- Top Studio Header -->
+    <header class="studio-header">
+      <div class="header-left">
+        <div class="brand-mark">TL</div>
+        <nav class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="captions" role="tab" aria-selected="true">Captions</button>
+          <button class="tab-btn" data-tab="sfx" role="tab" aria-selected="false">Sound FX</button>
+          <button class="tab-btn" data-tab="mogrt" role="tab" aria-selected="false">MOGRT</button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="search-wrap">
+          <span class="search-ico">⌕</span>
+          <input type="search" id="searchInput" placeholder="Search" />
+        </div>
+        <button class="btn btn-secondary btn-xs active" id="btnAutoView" title="Auto-show Live Preview without hovering">👁 AutoView: ON</button>
+        <button class="btn btn-secondary btn-xs" id="btnSettings" title="API Keys &amp; STT Settings">⚙ Settings</button>
+        <button class="btn btn-secondary btn-xs" id="btnRefreshPanel" title="Reload panel UI without restarting Premiere Pro">↻ Reload</button>
+        <div class="env-status" id="envStatus" title="Click to refresh Premiere Pro sequence status">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-label" id="statusLabel">Connecting…</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Studio Body: Left Sidebar + Right Preset Grid -->
+    <div class="studio-body">
+      <!-- Left Sidebar -->
+      <aside class="studio-sidebar">
+        <!-- Captions Sidebar Categories -->
+        <div class="sidebar-group" id="sidebarCaptions">
+          <div class="chip-col" id="captionCategoryChips">
+            <button class="side-item active" data-cat="all">All Presets (<span id="presetCountBadge">0</span>)</button>
+            <button class="side-item" data-cat="Custom">★ My Saved Presets</button>
+            <button class="side-item" data-cat="Trendy Luxury">✨ Trendy Luxury (18)</button>
+            <button class="side-item" data-cat="TXTFX Premium">⚡ TXTFX Premium (22)</button>
+            <button class="side-item" data-cat="TypeMax">🎬 TypeMax (95)</button>
+            <button class="side-item" data-cat="Signature">Signature</button>
+            <button class="side-item" data-cat="Marathi">Marathi</button>
+            <button class="side-item" data-cat="Minglish Mix">Minglish Mix</button>
+            <button class="side-item" data-cat="Hinglish">Hinglish</button>
+            <button class="side-item" data-cat="AnimateText">AnimateText</button>
+            <button class="side-item" data-cat="Multi-Color">Multi-Color</button>
+            <button class="side-item" data-cat="Serif × Sans">Serif × Sans</button>
+            <button class="side-item" data-cat="D:\fonts Mix">D:\fonts Mix</button>
+            <button class="side-item" data-cat="3D">3D</button>
+            <button class="side-item" data-cat="Gradient">Gradient</button>
+          </div>
+
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-tools">
+            <button class="side-tool-btn" id="btnAddNewPreset">+ Add Preset</button>
+            <button class="side-tool-btn" id="btnToggleGenerator">✨ AI Generator</button>
+            <button class="side-tool-btn" id="btnToggleCustomize">⚙ Customize</button>
+            <button class="side-tool-btn" id="btnToggleWbw">⇄ Move Word / Bg</button>
+            <button class="side-tool-btn" id="btnAddDaFont">+ DaFont (.TTF)</button>
+            <button class="side-tool-btn" id="btnAddSrtToTimeline">📄 + SRT to Timeline</button>
+            <button class="side-tool-btn" id="btnShiftSubtitle">⇄ SRT / VTT Shift</button>
+          </div>
+        </div>
+
+        <!-- Sound FX Sidebar Categories -->
+        <div class="sidebar-group hidden" id="sidebarSfx">
+          <div class="chip-col" id="sfxCategoryChips">
+            <button class="side-item active" data-cat="all">All SFX (33)</button>
+            <button class="side-item" data-cat="transition">💨 Transitions</button>
+            <button class="side-item" data-cat="ui">✨ UI &amp; Pops</button>
+            <button class="side-item" data-cat="impact">💥 Impacts</button>
+            <button class="side-item" data-cat="riser">📈 Risers</button>
+            <button class="side-item" data-cat="music">🎵 Music Stings</button>
+            <button class="side-item" data-cat="foley">🎬 Foley</button>
+            <button class="side-item" data-cat="ambience">🌌 Ambience</button>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-tools">
+            <select id="sfxGenreSelect" class="side-select" title="Filter Sound FX by Genre">
+              <option value="all">Genre: All</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Vlog">Vlog</option>
+              <option value="Cinematic">Cinematic</option>
+              <option value="Gaming">Gaming</option>
+              <option value="Comedy">Comedy</option>
+              <option value="Tech">Tech</option>
+              <option value="Lo-Fi">Lo-Fi</option>
+              <option value="Podcast">Podcast</option>
+            </select>
+            <label class="side-check">
+              <input type="checkbox" id="chkSfxMax5s" checked />
+              Max 5s Only
+            </label>
+            <button class="side-tool-btn" id="btnBensoundSfx">Bensound ↗</button>
+            <button class="side-tool-btn" id="btnPixabaySfx">Pixabay YT ↗</button>
+            <button class="side-tool-btn" id="btnAddSfxFolder">+ Local Folder</button>
+          </div>
+          <input type="file" id="sfxFolderInput" webkitdirectory directory multiple class="hidden" />
+        </div>
+
+        <!-- MOGRT Sidebar -->
+        <div class="sidebar-group hidden" id="sidebarMogrt">
+          <div class="chip-col">
+            <button class="side-item active">All MOGRTs</button>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-tools">
+            <button class="side-tool-btn" id="btnRefreshMogrts">↻ Refresh MOGRTs</button>
+            <button class="side-tool-btn" id="btnScanSystemMogrts">↻ Scan Adobe</button>
+            <button class="side-tool-btn" id="btnAddMogrtFiles">+ Add .mogrt</button>
+          </div>
+          <input type="file" id="mogrtFileInput" accept=".mogrt" multiple class="hidden" />
+        </div>
+
+        <!-- Sidebar Footer Controls -->
+        <div class="sidebar-bottom">
+          <select id="safeZoneSelect" class="side-select" title="WordCaps Safe-Zone Overlay">
+            <option value="off">Safe Zone: Off</option>
+            <option value="tiktok">TikTok</option>
+            <option value="reels">Reels</option>
+            <option value="shorts">Shorts</option>
+            <option value="combined">All-in-One</option>
+          </select>
+          <button class="side-tool-btn hidden" id="btnDropSafeZone">+ Drop Zone PNG</button>
+          <div class="track-mini-row">
+            <label>V <select id="videoTrackSelect"><option value="0">V1</option><option value="1" selected>V2</option><option value="2">V3</option><option value="3">V4</option></select></label>
+            <label>A <select id="audioTrackSelect"><option value="0" selected>A1</option><option value="1">A2</option><option value="2">A3</option><option value="3">A4</option></select></label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Workspace -->
+      <main class="studio-main">
+        <!-- Collapsible Drawers (Hidden by default so the grid stays super clean!) -->
+        <div class="drawer-stack">
+          <!-- Settings & API Keys Drawer -->
+          <div class="studio-drawer hidden" id="settingsDrawer">
+            <div class="drawer-header">
+              <span>⚙ API Keys &amp; Speech-to-Text Settings</span>
+              <button class="btn-icon-close" data-close="settingsDrawer">✕</button>
+            </div>
+            <div class="generator-row" style="margin-bottom:6px;">
+              <label style="font-size:11px;min-width:110px;">Default STT Engine</label>
+              <select id="setSttEngine" class="gen-select" style="flex:1;">
+                <option value="local">Local CUDA Whisper (Offline)</option>
+                <option value="groq">Groq Free Turbo (216x Fast Online)</option>
+                <option value="sarvam">Sarvam AI (Best Marathi + Minglish)</option>
+              </select>
+            </div>
+            <div class="generator-row" style="margin-bottom:6px;">
+              <label style="font-size:11px;min-width:110px;">Groq API Key</label>
+              <input type="password" id="setGroqKey" class="gen-select" style="flex:1;" placeholder="gsk_... (free at console.groq.com)" />
+            </div>
+            <div class="generator-row" style="margin-bottom:8px;">
+              <label style="font-size:11px;min-width:110px;">Sarvam API Key</label>
+              <input type="password" id="setSarvamKey" class="gen-select" style="flex:1;" placeholder="sk_... (free credits at dashboard.sarvam.ai)" />
+            </div>
+            <div class="generator-footer">
+              <label class="checkbox-inline"><input type="checkbox" id="chkShowApiKeys" /> Show Keys</label>
+              <button class="btn btn-primary btn-xs" id="btnSaveSettings">Save API Keys</button>
+            </div>
+          </div>
+
+          <!-- AI & Language Caption Generator Drawer -->
+          <div class="studio-drawer hidden" id="generatorCard">
+            <div class="drawer-header">
+              <span>✨ Free AI &amp; Indian / Minglish Caption Generator</span>
+              <button class="btn-icon-close" data-close="generatorCard">✕</button>
+            </div>
+            <div class="generator-row">
+              <select id="captionLangSelect" class="gen-select">
+                <option value="auto-mix" selected>1. Minglish Mix Marathi / Hinglish Mix Hindi (Auto)</option>
+                <option value="auto-roman">2. Minglish / Hinglish (Romanized Auto)</option>
+                <option value="auto-native">3. Marathi / Hindi (Pure Devanagari Auto)</option>
+                <option value="mr-minglish">Marathi + Minglish Mix (मराठी + Eng)</option>
+                <option value="minglish">Minglish (Romanized Marathi + Eng)</option>
+                <option value="mr-IN">Marathi (मराठी)</option>
+                <option value="hinglish">Hinglish (Hindi + Eng)</option>
+                <option value="hi-IN">Hindi (हिन्दी)</option>
+                <option value="ta-IN">Tamil (தமிழ்)</option>
+                <option value="te-IN">Telugu (తెలుగు)</option>
+                <option value="bn-IN">Bengali (বাংলা)</option>
+                <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+                <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+                <option value="ml-IN">Malayalam (മലയാളം)</option>
+                <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                <option value="en-IN">English (India)</option>
+              </select>
+              <select id="sttModelSelect" class="gen-select" title="Offline Whisper Speech-to-Text Model">
+                <option value="large-v3-turbo" selected>Whisper Large-v3 Turbo (Best Marathi/Hindi)</option>
+                <option value="small">Whisper Small (Fast GPU)</option>
+                <option value="base">Whisper Base (Ultra Fast)</option>
+                <option value="medium">Whisper Medium (High Accuracy)</option>
+                <option value="large-v3">Whisper Large-v3 (Max Marathi)</option>
+              </select>
+              <button class="btn btn-secondary btn-xs" id="btnMicCapture">🎙 Start Bolne</button>
+              <button class="btn btn-danger btn-xs hidden" id="btnMicStop">⏹ Stop</button>
+            </div>
+            <div class="generator-row" style="margin-top:5px;">
+              <select id="sttEngineSelect" class="gen-select" title="Choose Local CUDA Whisper or Free Online Ultra-Fast STT">
+                <option value="local" selected>Local CUDA Whisper (Offline)</option>
+                <option value="groq">Groq Free Turbo (216x Fast Online)</option>
+                <option value="sarvam">Sarvam AI (Best Marathi + Minglish)</option>
+              </select>
+              <select id="outputModeSelect" class="gen-select" title="Choose Full Preset Style (.MOV), Editable Graphics (AutoCaptions), or Plain SRT">
+                <option value="mov" selected>🎬 Styled Video (.MOV — Full Preset Style)</option>
+                <option value="autocaptions">✨ Editable Graphics (AutoCaptions)</option>
+                <option value="editable">📝 Editable Text (Caption Track)</option>
+              </select>
+              <input type="password" id="sttApiKeyInput" class="gen-select hidden" style="flex:1;" placeholder="Paste free Groq / Sarvam API key (auto-saved)…" />
+            </div>
+            <div class="generator-row" style="margin-top:5px;">
+              <button class="btn btn-primary btn-xs" id="btnTranscribeClip" style="flex:1;">⚡ EchoQuill Clip → Timeline</button>
+              <button class="btn btn-secondary btn-xs" id="btnTranscribeFile">📁 Audio/Video File</button>
+              <button class="btn btn-secondary btn-xs" id="btnCopyTranscript" title="Copy typed/transcribed text">📋 Copy</button>
+              <button class="btn btn-secondary btn-xs" id="btnOpenVoiceChrome" title="Open Voice Typing in Google Chrome if Premiere blocks mic">🌐 Chrome Mic</button>
+              <input type="file" id="sttFileInput" accept=".mp4,.mov,.mkv,.mp3,.wav,.m4a,.aac" class="hidden" />
+            </div>
+            <div class="generator-row" style="margin-top:5px;">
+              <input type="text" id="sttUrlInput" class="gen-select" style="flex:1;" placeholder="EchoQuill URL: paste YouTube / Reels / Shorts / TikTok link…" />
+              <button class="btn btn-secondary btn-xs" id="btnTranscribeUrl">🔗 EchoQuill URL</button>
+            </div>
+            <div id="voiceStatus" class="voice-status">Ready to listen (Marathi + Minglish Voice Typing)</div>
+            <textarea id="captionScriptInput" class="gen-textarea" rows="2" placeholder="Tumcha aawaz ithe type hoil... or paste Minglish/Marathi text"></textarea>
+            <div class="generator-footer">
+              <div class="action-group">
+                <label class="checkbox-inline"><input type="checkbox" id="chkTranslateEng" /> Translate Eng→Lang</label>
+                <label class="checkbox-inline"><input type="checkbox" id="chkAutoApply" checked /> Auto-Apply</label>
+              </div>
+              <div class="action-group">
+                <button class="btn btn-secondary btn-xs" id="btnFreeAiGenerate">✨ Free AI</button>
+                <button class="btn btn-primary btn-xs" id="btnGenerateCaptions">Generate Caption</button>
+              </div>
+            </div>
+            <div class="generated-actions hidden" id="generatedActions">
+              <span class="gen-done-badge" id="genDoneBadge">Ready</span>
+              <div class="action-group">
+                <button class="btn btn-primary btn-xs" id="btnApplyGenerated">Apply to Timeline</button>
+                <button class="btn btn-secondary btn-xs" id="btnDownloadSrt">Download SRT</button>
+                <button class="btn btn-secondary btn-xs" id="btnDownloadTxt">Download TXT</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Background Word & Word-by-Word Move Drawer -->
+          <div class="studio-drawer hidden" id="wbwDrawer">
+            <div class="drawer-header">
+              <span>⇄ Background Word &amp; Move Word-by-Word</span>
+              <button class="btn-icon-close" data-close="wbwDrawer">✕</button>
+            </div>
+            <div class="bg-word-bar" id="bgWordBar">
+              <input type="text" id="bgWordInput" placeholder="Bg Word behind caption (e.g. THINK, VIRAL, मराठी)…" />
+              <select id="bgWordFont"><option value="Bebas Neue">Bebas Neue</option><option value="Oswald">Oswald</option><option value="BakbakOne">BakbakOne</option></select>
+              <select id="bgWordStyle"><option value="hollow">Hollow</option><option value="solid">Solid</option></select>
+              <input type="color" id="bgWordColor" value="#ff1e2d" />
+            </div>
+            <div class="wbw-bar" id="wbwBar">
+              <div class="wbw-row">
+                <span class="wbw-title" id="wbwLabel">Move Word-by-Word</span>
+                <div class="wbw-controls">
+                  <button class="btn btn-ghost btn-xs" id="btnWbwPrev">◀ Prev</button>
+                  <button class="btn btn-ghost btn-xs" id="btnWbwNext">Next ▶</button>
+                  <button class="btn btn-secondary btn-xs" id="btnWbwAuto">▶ Auto</button>
+                  <button class="btn btn-ghost btn-xs" id="btnWbwReset">Reset</button>
+                </div>
+              </div>
+              <div class="wbw-nudge-grid">
+                <label>Move X <input type="number" id="wbwOffsetX" value="0" step="2" /></label>
+                <label>Move Y <input type="number" id="wbwOffsetY" value="0" step="2" /></label>
+                <label>Rotate ° <input type="number" id="wbwRotate" value="0" step="1" /></label>
+                <label>Scale <input type="number" id="wbwScale" value="1" step="0.05" min="0.5" max="2.5" /></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Style Customizer Right-Side Inspector (matching mockup) -->
+          <div class="studio-drawer cust-inspector hidden" id="customizerDrawer">
+            <div class="drawer-header">
+              <span id="custHeaderTitle">Customize: Preset</span>
+              <button class="btn-icon-close" data-close="customizerDrawer">✕</button>
+            </div>
+
+            <!-- Live Preview Box inside Customize -->
+            <div class="cust-live-box">
+              <div class="caption-stage-box" id="custLivePreviewBox"></div>
+            </div>
+
+            <div class="cust-scroll">
+              <div class="cust-sec-title">Typography</div>
+              <select id="custFontFamily" class="cust-full-select">
+                <option value="Inter">Inter (Sans)</option>
+                <option value="Montserrat">Montserrat ExtraBold</option>
+                <option value="Bebas Neue">Bebas Neue (Condensed)</option>
+                <option value="Oswald">Oswald (Tall Bold)</option>
+                <option value="Kaushan Script">Kaushan Script (Brush)</option>
+                <option value="Libre Baskerville">Libre Baskerville (Serif)</option>
+                <option value="Nunito">Nunito (Rounded)</option>
+                <option value="Noto Sans Devanagari">Noto Sans Devanagari</option>
+              </select>
+
+              <div class="cust-slider-row">
+                <span>Font size</span>
+                <input type="range" id="custFontSizeSlider" min="24" max="96" step="2" value="52" />
+                <span class="cust-val-box" id="custFontSizeVal">52</span>
+                <input type="number" id="custFontSize" class="hidden" min="2" max="10" step="0.2" value="5.2" />
+              </div>
+
+              <!-- Circular Color Swatches -->
+              <div class="cust-swatches" id="custSwatches">
+                <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff"></button>
+                <button type="button" class="swatch" data-color="#fef08a" style="background:#fef08a"></button>
+                <button type="button" class="swatch" data-color="#facc15" style="background:#facc15"></button>
+                <button type="button" class="swatch" data-color="#c6ff00" style="background:#c6ff00"></button>
+                <button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444"></button>
+                <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8"></button>
+                <button type="button" class="swatch" data-color="#a855f7" style="background:#a855f7"></button>
+                <button type="button" class="swatch" data-color="#9a3412" style="background:#9a3412"></button>
+                <button type="button" class="swatch" data-color="#22c55e" style="background:#22c55e"></button>
+                <button type="button" class="swatch" data-color="#818cf8" style="background:#818cf8"></button>
+                <input type="color" id="custHighlightColor" class="swatch-picker" value="#c6ff00" title="Custom Active Color" />
+              </div>
+
+              <div class="cust-sec-title">Animation</div>
+              <div class="cust-pill-row" id="custAnimPills">
+                <button type="button" class="anim-pill active" data-mot="stagger-bounce">Bounce</button>
+                <button type="button" class="anim-pill" data-mot="pop">Pop</button>
+                <button type="button" class="anim-pill" data-mot="elastic-wave">Stretch</button>
+              </div>
+              <select id="custMotion" class="cust-full-select" style="margin-top:5px;">
+                <option value="pop">Pop</option>
+                <option value="slide">Slide</option>
+                <option value="fade">Fade</option>
+                <option value="3d-flip">3D Flip</option>
+                <option value="3d-cube">3D Cube</option>
+                <option value="3d-extrude">3D Extrude</option>
+                <option value="3d-swing">3D Swing</option>
+                <option value="3d-depth-pop">3D Depth Pop</option>
+                <option value="elastic-wave">Elastic Wave</option>
+                <option value="kinetic-zoom">Kinetic Zoom</option>
+                <option value="slam">Slam (Impact)</option>
+                <option value="tape-slap">Tape Slap (Tilt)</option>
+                <option value="brush-swipe">Brush Swipe</option>
+                <option value="glitch-flicker">Glitch Flicker</option>
+                <option value="stagger-bounce">Stagger Bounce</option>
+                <option value="letter-reveal">Letter by Letter</option>
+                <option value="letter-slice">Letter Slice (BELIEVE)</option>
+                <option value="letter-3d">Letter 3D Flip</option>
+                <option value="at-chain">AT Chain Swing</option>
+                <option value="at-chime">AT Chime Bell</option>
+                <option value="at-curtain">AT Curtain Open</option>
+                <option value="at-drop">AT Gravity Drop</option>
+                <option value="at-hang">AT Hinge Hang</option>
+                <option value="at-paper">AT 3D Paper Fold</option>
+                <option value="at-spring">AT Spring Overshoot</option>
+                <option value="at-twist">AT 3D Twist</option>
+                <option value="at-blur">AT Blur Focus</option>
+                <option value="at-typo">AT Typo Snap</option>
+                <option value="none">None</option>
+              </select>
+
+              <div class="cust-slider-row">
+                <span>Speed</span>
+                <input type="range" id="custSpeedSlider" min="0.2" max="1.6" step="0.1" value="0.8" />
+                <span class="cust-val-box" id="custSpeedVal">0.8s</span>
+              </div>
+              <div class="cust-slider-row">
+                <span>Intensity</span>
+                <input type="range" id="custIntensitySlider" min="0" max="100" step="5" value="65" />
+                <span class="cust-val-box" id="custIntensityVal">65%</span>
+              </div>
+
+              <div class="cust-sec-title">Style</div>
+              <div class="cust-slider-row">
+                <span>Stroke</span>
+                <input type="color" id="custStrokeColor" value="#000000" style="width:22px;height:18px;border:none;background:transparent;" />
+                <input type="range" id="custStrokeSlider" min="0" max="5" step="0.5" value="1" />
+                <span class="cust-val-box" id="custStrokeVal">1</span>
+              </div>
+              <div class="cust-slider-row">
+                <span>Shadow</span>
+                <input type="range" id="custShadowSlider" min="0" max="10" step="1" value="4" />
+                <span class="cust-val-box" id="custShadowVal">4</span>
+              </div>
+
+              <div class="customizer-grid" style="margin-top:8px;">
+                <label>Words / Popup <input type="number" id="custWordsPerPopup" min="1" max="8" value="3" /></label>
+                <label>Position Y (%) <input type="number" id="custPosPct" min="10" max="90" step="1" value="70" /></label>
+                <label>Text Color <input type="color" id="custDimColor" value="#f5f5f5" /></label>
+                <label>
+                  Caption Sound
+                  <select id="custSound">
+                    <option value="none" selected>None (No Sound)</option>
+                    <option value="typewriter-click">Typewriter</option>
+                    <option value="whoosh-fast">Whoosh</option>
+                    <option value="cinematic-swoosh">Cinematic Whoosh</option>
+                    <option value="subtle-tick">Click</option>
+                  </select>
+                </label>
+                <label>
+                  Mix Font
+                  <select id="custMixFont">
+                    <option value="">None (Single Font)</option>
+                    <option value="Kaushan Script|normal">Brush Script Mix</option>
+                    <option value="Libre Baskerville|italic">Serif Italic Mix</option>
+                    <option value="Bebas Neue|normal">Condensed Display Mix</option>
+                    <option value="Nunito|normal">Rounded Bold Mix</option>
+                    <option value="Inter|normal">Clean Sans Mix</option>
+                  </select>
+                </label>
+                <label>
+                  Gradient
+                  <select id="custGradient">
+                    <option value="">Solid Color</option>
+                    <option value="linear-gradient(180deg, #FF3DF0 0%, #B735FF 50%, #4E3BFF 100%)">Magenta → Indigo</option>
+                    <option value="linear-gradient(180deg, #FFF01F 0%, #FFA800 50%, #FF5E00 100%)">Yellow → Tangerine</option>
+                    <option value="linear-gradient(90deg, #00f5ff 0%, #ff2cdf 100%)">Neon Cyber</option>
+                    <option value="linear-gradient(90deg, #ffd166 0%, #ff5e62 100%)">Sunset Gold</option>
+                    <option value="linear-gradient(90deg, #ff9933 0%, #ffe066 100%)">Desi Saffron</option>
+                    <option value="linear-gradient(90deg, #00f5a0 0%, #c6ff00 100%)">Mint Fire</option>
+                  </select>
+                </label>
+                <label class="checkbox-field"><input type="checkbox" id="custUppercase" /> Uppercase</label>
+                <label class="checkbox-field"><input type="checkbox" id="custPillEnabled" /> Active Pill</label>
+              </div>
+              <div class="customizer-footer">
+                <button class="btn btn-secondary btn-xs" id="btnSaveCustomProfile">Save</button>
+                <button class="btn btn-ghost btn-xs" id="btnRunTextLayrClip">CLI Clip</button>
+                <button class="btn btn-ghost btn-xs" id="btnExportSrt">Sample SRT</button>
+                <button class="btn btn-ghost btn-xs" id="btnImportProfile">+ JSON</button>
+                <button class="btn btn-ghost btn-xs" id="btnOpenDaFont">DaFont ↗</button>
+              </div>
+            </div>
+
+            <div class="cust-bottom-bar">
+              <button type="button" class="btn btn-secondary btn-xs" id="btnCustCancel">Cancel</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="btnCustReset">Reset</button>
+              <button type="button" class="btn btn-accent btn-xs" id="btnCustApply">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Panels -->
+        <section class="tab-panel active" id="panel-captions">
+          <div class="card-grid" id="captionGrid"></div>
+        </section>
+
+        <section class="tab-panel" id="panel-sfx">
+          <div class="sfx-list" id="sfxList"></div>
+        </section>
+
+        <section class="tab-panel" id="panel-mogrt">
+          <div class="mogrt-grid" id="mogrtGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Studio Action Bar -->
+    <footer class="studio-footer">
+      <div class="footer-left">
+        <span class="selected-pill" id="selectedPresetLabel">Bold Pop</span>
+        <label class="vol-control" title="Sound FX Preview Volume">
+          <span>🔊</span>
+          <input type="range" id="sfxVolume" min="0" max="1" step="0.05" value="0.7" />
+        </label>
+      </div>
+      <div class="footer-actions">
+        <button class="btn btn-secondary" id="btnFooterClose">Close</button>
+        <button class="btn btn-accent" id="btnFooterApply">Apply</button>
+      </div>
+    </footer>
+
+    <!-- Floating Hover "Live Preview" Card (appears smoothly near hovered tile) -->
+    <div class="floating-preview hidden" id="previewStage">
+      <div class="floating-preview-head">
+        <span class="floating-title">Live Preview</span>
+        <span class="floating-sub" id="previewBadge">Preset</span>
+      </div>
+      <div class="preview-viewport" id="previewViewport">
+        <div class="safe-zone-overlay hidden" id="safeZoneOverlay"></div>
+        <div class="preview-placeholder hidden" id="previewPlaceholder"></div>
+        <div class="caption-stage hidden" id="captionStage">
+          <video class="preview-bg-video" id="previewBgVideo" src="../assets/preview_sample.mp4" autoplay loop muted playsinline></video>
+          <div class="caption-stage-box" id="captionStageBox"></div>
+        </div>
+        <div class="sfx-stage hidden" id="sfxStage">
+          <canvas id="sfxWaveCanvas" width="280" height="64"></canvas>
+          <div class="sfx-stage-meta">
+            <span id="sfxStageName">Whoosh</span>
+            <span id="sfxStageDur">0.42s</span>
+          </div>
+        </div>
+        <div class="mogrt-stage hidden" id="mogrtStage">
+          <div class="mogrt-stage-media" id="mogrtStageMedia"></div>
+          <div class="mogrt-stage-meta">
+            <span id="mogrtStageName">Template</span>
+            <span id="mogrtStageInfo">MOGRT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Tile Action Menu (Customize / Apply) -->
+    <div class="tile-action-menu hidden" id="tileActionMenu">
+      <div class="tile-action-title" id="tileActionTitle">PRESET</div>
+      <button class="tile-action-btn" id="btnTileCustomize">⚙ Customize</button>
+      <button class="tile-action-btn primary" id="btnTileApply">✓ Apply</button>
+    </div>
+
+    <!-- Real Processing / Progress Overlay -->
+    <div class="proc-overlay hidden" id="procOverlay">
+      <div class="proc-card">
+        <div class="proc-spinner"></div>
+        <div class="proc-title" id="procTitle">Processing Captions…</div>
+        <div class="proc-sub" id="procSub">Running offline Marathi / Minglish Whisper model…</div>
+        <div class="proc-bar-track"><div class="proc-bar-fill" id="procBarFill"></div></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/sfx-engine.js?v=txtfx2"></script>
+  <script src="js/dfonts-list.js?v=txtfx2"></script>
+  <script src="js/caption-presets-marathi.js?v=txtfx2"></script>
+  <script src="js/caption-presets-100.js?v=txtfx2"></script>
+  <script src="js/caption-presets-mega.js?v=txtfx2"></script>
+  <script src="js/caption-presets-txtfx.js?v=trendy1"></script>
+  <script src="js/caption-presets-typemax.js?v=trendy1"></script>
+  <script src="js/caption-presets-trendy.js?v=trendy1"></script>
+  <script src="js/caption-engine.js?v=trendy1"></script>
+  <script src="js/mogrt-engine.js?v=bundle1"></script>
+  <script src="js/wordcaps-tools.js?v=txtfx2"></script>
+  <script src="js/indic-caption-engine.js?v=txtfx2"></script>
+  <script src="js/app.js?v=notrans1"></script>
+</body>
+</html>

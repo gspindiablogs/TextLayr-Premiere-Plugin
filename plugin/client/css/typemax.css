@@ -1,0 +1,72 @@
+@font-face {
+  font-family: "Uni Sans Heavy";
+  src: url("../../assets/fonts/typemax/Uni%20Sans%20Heavy.otf") format("opentype");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Uni Sans Bold";
+  src: url("../../assets/fonts/typemax/Uni%20Sans%20Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kenyan Coffee";
+  src: url("../../assets/fonts/typemax/kenyan%20coffee%20bd.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nexa Bold";
+  src: url("../../assets/fonts/typemax/Nexa%20Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MontserratAlternates";
+  src: url("../../assets/fonts/typemax/MontserratAlternates-ExtraBold.otf") format("opentype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Intro";
+  src: url("../../assets/fonts/typemax/Intro.otf") format("opentype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Intro Inline";
+  src: url("../../assets/fonts/typemax/Intro%20Inline.otf") format("opentype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arcon";
+  src: url("../../assets/fonts/typemax/Arcon-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lobster";
+  src: url("../../assets/fonts/typemax/Lobster_1.3.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "RobotoCondensed";
+  src: url("../../assets/fonts/typemax/RobotoCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenSans ExtraBold";
+  src: url("../../assets/fonts/typemax/OpenSans-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BebasNeue Bold";
+  src: url("../../assets/fonts/typemax/BebasNeue%20Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}

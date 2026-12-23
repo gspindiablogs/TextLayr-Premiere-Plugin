@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "style:gradient-sunset",
+  "name": "Sunset Mix",
+  "description": "Mixed sans + italic serif font design with gold-to-coral gradient.",
+  "style": {
+    "font": {
+      "family": "Inter",
+      "mix_family": "Libre Baskerville",
+      "mix_italic": true,
+      "size_pct": 4.8,
+      "active_bold": true,
+      "dim_bold": true,
+      "uppercase": false,
+      "letter_spacing": 0.0
+    },
+    "text": {
+      "highlight": { "r": 255, "g": 184, "b": 0, "a": 255 },
+      "gradient": "linear-gradient(90deg, #ffd166 0%, #ff5e62 100%)",
+      "dim": { "r": 255, "g": 248, "b": 240, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": true, "color": { "r": 18, "g": 12, "b": 10, "a": 255 }, "width": 0.07 },
+      "shadow": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 190 } },
+      "glow": { "enabled": false }
+    },
+    "box": { "color": { "r": 0, "g": 0, "b": 0, "a": 255 }, "opacity": 0.0 },
+    "layout": { "position_pct": 70.0, "max_lines": 2 },
+    "highlight": { "scale": 1.08, "pill": { "enabled": false }, "underline": { "enabled": true, "color": { "r": 255, "g": 94, "b": 98, "a": 255 } } },
+    "motion": { "popup": "slide", "exit": "fade", "duration_ms": 200 }
+  },
+  "grouping": { "words_per_popup": 3 }
+}

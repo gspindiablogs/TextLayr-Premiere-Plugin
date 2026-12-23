@@ -1,0 +1,45 @@
+﻿@font-face { font-family: "simsunb"; src: url("../../assets/fonts/dfonts/simsunb.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "malgun"; src: url("../../assets/fonts/dfonts/malgun.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "malgunbd"; src: url("../../assets/fonts/dfonts/malgunbd.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "seguiemj"; src: url("../../assets/fonts/dfonts/seguiemj.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "malgunsl"; src: url("../../assets/fonts/dfonts/malgunsl.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "SansSerifCollection"; src: url("../../assets/fonts/dfonts/SansSerifCollection.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "SimsunExtG"; src: url("../../assets/fonts/dfonts/SimsunExtG.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "seguisym"; src: url("../../assets/fonts/dfonts/seguisym.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "NotoSans VariableFont wdth,wght"; src: url("../../assets/fonts/dfonts/NotoSans-VariableFont_wdth,wght.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Abys Regular"; src: url("../../assets/fonts/dfonts/Abys-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "SegUIVar"; src: url("../../assets/fonts/dfonts/SegUIVar.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gabriola"; src: url("../../assets/fonts/dfonts/Gabriola.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "calibri"; src: url("../../assets/fonts/dfonts/calibri.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "calibrib"; src: url("../../assets/fonts/dfonts/calibrib.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "seguihis"; src: url("../../assets/fonts/dfonts/seguihis.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "calibril"; src: url("../../assets/fonts/dfonts/calibril.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "calibrii"; src: url("../../assets/fonts/dfonts/calibrii.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "times"; src: url("../../assets/fonts/dfonts/times.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "calibriz"; src: url("../../assets/fonts/dfonts/calibriz.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "timesbd"; src: url("../../assets/fonts/dfonts/timesbd.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Khatija Calligraphy"; src: url("../../assets/fonts/dfonts/Khatija Calligraphy.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "calibrili"; src: url("../../assets/fonts/dfonts/calibrili.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "AutumnFlowers"; src: url("../../assets/fonts/dfonts/AutumnFlowers.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "arial"; src: url("../../assets/fonts/dfonts/arial.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "ebrimabd"; src: url("../../assets/fonts/dfonts/ebrimabd.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "S4975892"; src: url("../../assets/fonts/dfonts/S4975892.TTF") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "seguisb"; src: url("../../assets/fonts/dfonts/seguisb.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "arialbd"; src: url("../../assets/fonts/dfonts/arialbd.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "segoeui"; src: url("../../assets/fonts/dfonts/segoeui.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "timesi"; src: url("../../assets/fonts/dfonts/timesi.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "segoeuib"; src: url("../../assets/fonts/dfonts/segoeuib.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "dope script"; src: url("../../assets/fonts/dfonts/dope-script.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "ebrima"; src: url("../../assets/fonts/dfonts/ebrima.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "tahoma"; src: url("../../assets/fonts/dfonts/tahoma.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "segoeuil"; src: url("../../assets/fonts/dfonts/segoeuil.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "timesbi"; src: url("../../assets/fonts/dfonts/timesbi.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "cambriai"; src: url("../../assets/fonts/dfonts/cambriai.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "micross"; src: url("../../assets/fonts/dfonts/micross.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "tahomabd"; src: url("../../assets/fonts/dfonts/tahomabd.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "segoeuisl"; src: url("../../assets/fonts/dfonts/segoeuisl.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "cambriaz"; src: url("../../assets/fonts/dfonts/cambriaz.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "cambriab"; src: url("../../assets/fonts/dfonts/cambriab.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "cour"; src: url("../../assets/fonts/dfonts/cour.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "courbd"; src: url("../../assets/fonts/dfonts/courbd.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "S4974892"; src: url("../../assets/fonts/dfonts/S4974892.TTF") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }

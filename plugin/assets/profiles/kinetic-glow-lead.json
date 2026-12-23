@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "kinetic:glow-lead",
+  "name": "Halftone Glow",
+  "description": "Crisp off-white condensed type with soft diffused outer glow & glitch-flicker.",
+  "style": {
+    "font": {
+      "family": "Oswald",
+      "size_pct": 4.9,
+      "active_bold": true,
+      "dim_bold": true,
+      "uppercase": true,
+      "letter_spacing": 0.7
+    },
+    "text": {
+      "highlight": { "r": 255, "g": 255, "b": 255, "a": 255 },
+      "dim": { "r": 200, "g": 195, "b": 220, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": false },
+      "shadow": { "enabled": false },
+      "glow": { "enabled": true, "color": { "r": 138, "g": 79, "b": 255, "a": 200 }, "radius": 0.18 }
+    },
+    "box": { "color": { "r": 26, "g": 22, "b": 38, "a": 255 }, "opacity": 0.6, "rounded": true, "radius_frac": 0.15, "padding_x": 0.4, "padding_y": 0.2 },
+    "layout": { "position_pct": 66.0, "max_lines": 2 },
+    "highlight": { "scale": 1.06, "pill": { "enabled": false }, "underline": { "enabled": false } },
+    "motion": { "popup": "glitch-flicker", "exit": "fade", "duration_ms": 180 }
+  },
+  "grouping": { "words_per_popup": 3 }
+}

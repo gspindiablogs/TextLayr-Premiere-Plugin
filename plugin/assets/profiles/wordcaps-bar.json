@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "wordcaps:bar",
+  "name": "WordCaps Bar",
+  "description": "WordCaps full-width dark bar with amber active word highlight for Shorts/Reels.",
+  "style": {
+    "font": {
+      "family": "Inter",
+      "size_pct": 4.2,
+      "active_bold": true,
+      "dim_bold": false,
+      "uppercase": false,
+      "letter_spacing": 0.0
+    },
+    "text": {
+      "highlight": { "r": 255, "g": 204, "b": 0, "a": 255 },
+      "dim": { "r": 240, "g": 240, "b": 244, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": false, "color": { "r": 0, "g": 0, "b": 0, "a": 255 }, "width": 0.06 },
+      "shadow": { "enabled": false, "color": { "r": 0, "g": 0, "b": 0, "a": 160 }, "offset_x": 0.02, "offset_y": 0.03, "blur": 0.04 },
+      "glow": { "enabled": false, "color": { "r": 255, "g": 204, "b": 0, "a": 150 }, "radius": 0.08 }
+    },
+    "box": {
+      "color": { "r": 16, "g": 16, "b": 22, "a": 255 },
+      "opacity": 0.88,
+      "rounded": true,
+      "radius_frac": 0.22,
+      "padding_x": 0.55,
+      "padding_y": 0.26,
+      "border_width": 0.02,
+      "border_color": { "r": 255, "g": 204, "b": 0, "a": 140 },
+      "shadow": true,
+      "shadow_color": { "r": 0, "g": 0, "b": 0, "a": 255 },
+      "shadow_opacity": 0.75
+    },
+    "layout": { "position_pct": 74.0, "max_lines": 2 },
+    "highlight": {
+      "scale": 1.04,
+      "pill": { "enabled": false },
+      "underline": { "enabled": true, "color": { "r": 255, "g": 204, "b": 0, "a": 255 }, "width": 0.06, "offset": 0.03 }
+    },
+    "motion": { "popup": "slide", "exit": "fade", "duration_ms": 200, "exit_duration_ms": 150, "easing": "ease_out", "intensity": 0.2 }
+  },
+  "grouping": { "words_per_popup": 4 }
+}

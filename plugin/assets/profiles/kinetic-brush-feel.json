@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "kinetic:brush-feel",
+  "name": "Brush Script Feel",
+  "description": "Expressive Kaushan brush script with lemon-amber-orange gradient & brush-swipe.",
+  "style": {
+    "font": {
+      "family": "Kaushan Script",
+      "size_pct": 5.4,
+      "active_bold": true,
+      "dim_bold": false,
+      "uppercase": false,
+      "letter_spacing": 0.0
+    },
+    "text": {
+      "highlight": { "r": 255, "g": 240, "b": 31, "a": 255 },
+      "gradient": "linear-gradient(180deg, #FFF01F 0%, #FFA800 50%, #FF5E00 100%)",
+      "dim": { "r": 244, "g": 244, "b": 246, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": false },
+      "shadow": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 230 } },
+      "glow": { "enabled": false }
+    },
+    "box": { "color": { "r": 0, "g": 0, "b": 0, "a": 255 }, "opacity": 0.0 },
+    "layout": { "position_pct": 72.0, "max_lines": 2 },
+    "highlight": { "scale": 1.12, "pill": { "enabled": false }, "underline": { "enabled": false } },
+    "motion": { "popup": "brush-swipe", "exit": "fade", "duration_ms": 240 }
+  },
+  "grouping": { "words_per_popup": 2 }
+}

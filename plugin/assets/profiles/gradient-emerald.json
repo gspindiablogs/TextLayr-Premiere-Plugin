@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "style:gradient-emerald",
+  "name": "Mint Fire",
+  "description": "Emerald-to-lime gradient active word with clean dark outline.",
+  "style": {
+    "font": {
+      "family": "Nunito",
+      "mix_family": "Inter",
+      "mix_italic": false,
+      "size_pct": 5.1,
+      "active_bold": true,
+      "dim_bold": true,
+      "uppercase": true,
+      "letter_spacing": 0.2
+    },
+    "text": {
+      "highlight": { "r": 52, "g": 211, "b": 153, "a": 255 },
+      "gradient": "linear-gradient(90deg, #00f5a0 0%, #c6ff00 100%)",
+      "dim": { "r": 244, "g": 244, "b": 248, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 255 }, "width": 0.09 },
+      "shadow": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 190 } },
+      "glow": { "enabled": false }
+    },
+    "box": { "color": { "r": 0, "g": 0, "b": 0, "a": 255 }, "opacity": 0.0 },
+    "layout": { "position_pct": 70.0, "max_lines": 2 },
+    "highlight": { "scale": 1.12, "pill": { "enabled": false }, "underline": { "enabled": false } },
+    "motion": { "popup": "pop", "exit": "pop", "duration_ms": 160 }
+  },
+  "grouping": { "words_per_popup": 2 }
+}

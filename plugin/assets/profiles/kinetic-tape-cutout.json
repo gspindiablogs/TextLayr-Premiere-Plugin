@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "kinetic:tape-cutout",
+  "name": "Tilted Tape",
+  "description": "Sharp matte off-white cutout strip rotated +3deg with deep drop shadow & tape-slap.",
+  "style": {
+    "font": {
+      "family": "Oswald",
+      "size_pct": 4.8,
+      "active_bold": true,
+      "dim_bold": true,
+      "uppercase": true,
+      "letter_spacing": 0.5
+    },
+    "text": {
+      "highlight": { "r": 13, "g": 13, "b": 16, "a": 255 },
+      "dim": { "r": 244, "g": 244, "b": 246, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": false },
+      "shadow": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 200 } },
+      "glow": { "enabled": false }
+    },
+    "box": { "color": { "r": 26, "g": 22, "b": 38, "a": 255 }, "opacity": 0.0 },
+    "layout": { "position_pct": 70.0, "max_lines": 2 },
+    "highlight": {
+      "scale": 1.05,
+      "pill": {
+        "enabled": true,
+        "color": { "r": 235, "g": 235, "b": 237, "a": 255 },
+        "tilt_deg": 3.5,
+        "sharp": true
+      },
+      "underline": { "enabled": false }
+    },
+    "motion": { "popup": "tape-slap", "exit": "pop", "duration_ms": 210 }
+  },
+  "grouping": { "words_per_popup": 3 }
+}

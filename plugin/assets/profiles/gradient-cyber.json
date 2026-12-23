@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "style:gradient-cyber",
+  "name": "Neon Cyber",
+  "description": "Electric cyan-to-magenta gradient highlight with bold sans typography.",
+  "style": {
+    "font": {
+      "family": "Inter",
+      "mix_family": "Nunito",
+      "mix_italic": false,
+      "size_pct": 5.0,
+      "active_bold": true,
+      "dim_bold": true,
+      "uppercase": true,
+      "letter_spacing": 0.4
+    },
+    "text": {
+      "highlight": { "r": 0, "g": 245, "b": 255, "a": 255 },
+      "gradient": "linear-gradient(90deg, #00f5ff 0%, #ff2cdf 100%)",
+      "dim": { "r": 245, "g": 245, "b": 255, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": true, "color": { "r": 10, "g": 10, "b": 18, "a": 255 }, "width": 0.08 },
+      "shadow": { "enabled": false },
+      "glow": { "enabled": true, "color": { "r": 255, "g": 44, "b": 223, "a": 140 }, "radius": 0.1 }
+    },
+    "box": { "color": { "r": 12, "g": 12, "b": 20, "a": 255 }, "opacity": 0.45, "rounded": true, "radius_frac": 0.22, "padding_x": 0.45, "padding_y": 0.2 },
+    "layout": { "position_pct": 72.0, "max_lines": 2 },
+    "highlight": { "scale": 1.1, "pill": { "enabled": false }, "underline": { "enabled": false } },
+    "motion": { "popup": "pop", "exit": "pop", "duration_ms": 180 }
+  },
+  "grouping": { "words_per_popup": 3 }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "kinetic:neon-slam",
+  "name": "Neon Slam",
+  "description": "Ultra-condensed Bebas Neue with hot magenta-violet-indigo gradient & slam impact.",
+  "style": {
+    "font": {
+      "family": "Bebas Neue",
+      "size_pct": 6.2,
+      "active_bold": true,
+      "dim_bold": true,
+      "uppercase": true,
+      "letter_spacing": 0.8
+    },
+    "text": {
+      "highlight": { "r": 255, "g": 61, "b": 240, "a": 255 },
+      "gradient": "linear-gradient(180deg, #FF3DF0 0%, #B735FF 52%, #4E3BFF 100%)",
+      "dim": { "r": 244, "g": 244, "b": 246, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": false },
+      "shadow": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 220 } },
+      "glow": { "enabled": true, "color": { "r": 217, "g": 56, "b": 255, "a": 150 }, "radius": 0.16 }
+    },
+    "box": { "color": { "r": 26, "g": 22, "b": 38, "a": 255 }, "opacity": 0.0 },
+    "layout": { "position_pct": 68.0, "max_lines": 1 },
+    "highlight": { "scale": 1.18, "pill": { "enabled": false }, "underline": { "enabled": false } },
+    "motion": { "popup": "slam", "exit": "pop", "duration_ms": 200 }
+  },
+  "grouping": { "words_per_popup": 2 }
+}

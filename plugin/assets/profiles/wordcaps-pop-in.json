@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "wordcaps:pop-in",
+  "name": "WordCaps Pop-in",
+  "description": "WordCaps punchy 1-2 word Shorts pop-in with vibrant coral active word.",
+  "style": {
+    "font": {
+      "family": "Nunito",
+      "size_pct": 5.4,
+      "active_bold": true,
+      "dim_bold": true,
+      "uppercase": true,
+      "letter_spacing": 0.02
+    },
+    "text": {
+      "highlight": { "r": 255, "g": 94, "b": 98, "a": 255 },
+      "dim": { "r": 255, "g": 255, "b": 255, "a": 255 },
+      "opacity": 1.0,
+      "outline": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 255 }, "width": 0.09 },
+      "shadow": { "enabled": true, "color": { "r": 0, "g": 0, "b": 0, "a": 210 }, "offset_x": 0.04, "offset_y": 0.05, "blur": 0.06 },
+      "glow": { "enabled": false }
+    },
+    "box": { "color": { "r": 0, "g": 0, "b": 0, "a": 255 }, "opacity": 0.0 },
+    "layout": { "position_pct": 66.0, "max_lines": 1 },
+    "highlight": {
+      "scale": 1.12,
+      "pill": { "enabled": false },
+      "underline": { "enabled": false }
+    },
+    "motion": { "popup": "pop", "exit": "pop", "duration_ms": 150, "exit_duration_ms": 120, "easing": "ease_out", "intensity": 0.35 }
+  },
+  "grouping": { "words_per_popup": 2 }
+}
