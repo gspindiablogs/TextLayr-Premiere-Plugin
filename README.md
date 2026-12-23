@@ -4,6 +4,12 @@
 
 **TextLayr Studio** is an Adobe Premiere Pro CEP plugin for Marathi, Hinglish, Minglish, and English **word-by-word animated captions**, **Sound FX**, **MOGRT templates**, **SRT/VTT tools**, and **safe-zone overlays**.
 
+## Screenshots
+
+| TextLayr Studio Panel | Inside Adobe Premiere Pro |
+| :---: | :---: |
+| ![TextLayr Studio Panel UI](docs/screenshots/textlayr-studio-ui.png) | ![TextLayr Studio in Adobe Premiere Pro](docs/screenshots/premiere-pro-timeline.jpg) |
+
 ---
 
 <a id="english-guide"></a>
