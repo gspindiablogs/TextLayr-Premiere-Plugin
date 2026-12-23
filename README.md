@@ -1,8 +1,10 @@
-# TextLayr Studio — Adobe Premiere Pro Plugin
+# TextLayr Studio — Free & Open Source Marathi, Hindi & English Captions Plugin for Adobe Premiere Pro
+
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) ![Free & Open Source](https://img.shields.io/badge/Free%20%26%20Open%20Source-100%25-blue.svg) ![Premiere Pro](https://img.shields.io/badge/Adobe%20Premiere%20Pro-CEP%20Plugin-9999FF.svg)
 
 > **Trilingual Guide:** [English](#english-guide) · [हिंदी (Hindi)](#hindi-guide) · [मराठी (Marathi)](#marathi-guide)
 
-**TextLayr Studio** is an Adobe Premiere Pro CEP plugin for Marathi, Hinglish, Minglish, and English **word-by-word animated captions**, **Sound FX**, **MOGRT templates**, **SRT/VTT tools**, and **safe-zone overlays**.
+**TextLayr Studio** is a **100% Free & Open Source** Adobe Premiere Pro CEP plugin for **Marathi, Hindi, Hinglish, Minglish, and English** **word-by-word animated captions**, **Whisper STT**, **Sound FX**, **MOGRT templates**, **SRT/VTT tools**, and **safe-zone overlays**.
 
 ## Screenshots
 
